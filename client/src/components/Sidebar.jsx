@@ -29,13 +29,19 @@ function Sidebar({ isOpen, closeSidebar }) {
 
             {/* Sidebar */}
 
-            <div
-                className={`fixed lg:static top-0 left-0 h-screen w-64 bg-slate-900 text-white flex flex-col z-50 transform transition-transform duration-300
-
-                ${isOpen ? "translate-x-0" : "-translate-x-full"}
-
-                lg:translate-x-0`}
+            <aside
+                className={`
+                    fixed inset-y-0 left-0 w-64
+                    bg-slate-900 text-white
+                    flex flex-col
+                    z-50
+                    transform transition-transform duration-300
+                    ${isOpen ? "translate-x-0" : "-translate-x-full"}
+                    lg:translate-x-0
+                `}
             >
+
+                {/* Logo */}
 
                 <div className="flex justify-between items-center p-6 border-b border-slate-700">
 
@@ -47,12 +53,14 @@ function Sidebar({ isOpen, closeSidebar }) {
                         className="lg:hidden"
                         onClick={closeSidebar}
                     >
-                        <X size={24}/>
+                        <X size={24} />
                     </button>
 
                 </div>
 
-                <nav className="flex-1 p-5">
+                {/* Navigation */}
+
+                <nav className="flex-1 overflow-y-auto p-5">
 
                     <ul className="space-y-3">
 
@@ -61,60 +69,48 @@ function Sidebar({ isOpen, closeSidebar }) {
                             <>
 
                                 <li>
-
                                     <Link
                                         to="/dashboard"
                                         onClick={closeSidebar}
-                                        className="block p-3 rounded-lg hover:bg-slate-700"
+                                        className="block p-3 rounded-lg hover:bg-slate-700 transition"
                                     >
                                         📊 Dashboard
                                     </Link>
-
                                 </li>
 
                                 <li>
-
                                     <Link
                                         to="/complaints"
                                         onClick={closeSidebar}
-                                        className="block p-3 rounded-lg hover:bg-slate-700"
+                                        className="block p-3 rounded-lg hover:bg-slate-700 transition"
                                     >
                                         📋 Complaints
                                     </Link>
-
                                 </li>
 
                                 <li>
-
                                     <Link
                                         to="/create-complaint"
                                         onClick={closeSidebar}
-                                        className="block p-3 rounded-lg hover:bg-slate-700"
+                                        className="block p-3 rounded-lg hover:bg-slate-700 transition"
                                     >
                                         ➕ Create Complaint
                                     </Link>
-
                                 </li>
 
                             </>
 
                         ) : (
 
-                            <>
-
-                                <li>
-
-                                    <Link
-                                        to="/worker-dashboard"
-                                        onClick={closeSidebar}
-                                        className="block p-3 rounded-lg hover:bg-slate-700"
-                                    >
-                                        🛠 Worker Dashboard
-                                    </Link>
-
-                                </li>
-
-                            </>
+                            <li>
+                                <Link
+                                    to="/worker-dashboard"
+                                    onClick={closeSidebar}
+                                    className="block p-3 rounded-lg hover:bg-slate-700 transition"
+                                >
+                                    🛠 Worker Dashboard
+                                </Link>
+                            </li>
 
                         )}
 
@@ -122,14 +118,20 @@ function Sidebar({ isOpen, closeSidebar }) {
 
                 </nav>
 
-                <button
-                    onClick={handleLogout}
-                    className="m-5 bg-red-500 rounded-lg p-3 hover:bg-red-600"
-                >
-                    Logout
-                </button>
+                {/* Logout */}
 
-            </div>
+                <div className="p-5 border-t border-slate-700">
+
+                    <button
+                        onClick={handleLogout}
+                        className="w-full bg-red-500 hover:bg-red-600 rounded-lg py-3 transition"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </aside>
 
         </>
 

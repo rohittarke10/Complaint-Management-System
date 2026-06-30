@@ -8,23 +8,21 @@ function DashboardLayout({ children }) {
 
     return (
 
-        <div className="flex min-h-screen bg-slate-100">
+        <div className="min-h-screen bg-slate-100">
 
             <Sidebar
                 isOpen={isSidebarOpen}
                 closeSidebar={() => setSidebarOpen(false)}
             />
 
-            <div className="flex-1 w-full">
+            <div className="lg:ml-64">
 
                 <Navbar
                     onMenuClick={() => setSidebarOpen(true)}
                 />
 
                 <main className="p-4 md:p-8">
-
                     {children}
-
                 </main>
 
             </div>
