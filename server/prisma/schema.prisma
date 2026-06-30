@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  WORKER
+}
+
+enum Category {
+  ELECTRICAL
+  PLUMBING
+  CLEANING
+  INTERNET
+  OTHER
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ComplaintStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CLOSED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+
+  createdComplaints  Complaint[] @relation("CreatedComplaints")
+  assignedComplaints Complaint[] @relation("AssignedComplaints")
+}
+
+model Complaint {
+  id           Int               @id @default(autoincrement())
+  title        String
+  description  String
+
+  category     Category
+  priority     Priority
+  status       ComplaintStatus   @default(PENDING)
+
+  location     String
+  remarks      String?
+
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  createdById  Int
+  assignedToId Int?
+
+  createdBy    User  @relation("CreatedComplaints", fields: [createdById], references: [id])
+  assignedTo   User? @relation("AssignedComplaints", fields: [assignedToId], references: [id])
+}
